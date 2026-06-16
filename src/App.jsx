@@ -9,7 +9,7 @@ function App() {
 
   const [mySearch, setMySearch] = useState("");
   const [myRecipe, setMyRecipe] = useState([]);
-  const [wordSubmitted, setWordSubmitted] = useState(""); 
+  const [wordSubmitted, setWordSubmitted] = useState("");
 
   useEffect(() => {
     const getRecipe = async () => {
@@ -33,7 +33,7 @@ function App() {
     <div className='app'>
       <div className='container'>
         <video autoPlay muted loop>
-          <source src={video} type='video/mp4'/>
+          <source src={video} type='video/mp4' />
         </video>
         <h1>Find Your Recipe</h1>
       </div>
@@ -41,27 +41,26 @@ function App() {
       <div className='container'>
         <form onSubmit={finalSearch}>
           <input className='search' placeholder='Search' onChange={myRecipeSearch} value={mySearch} />
+
+          <button onClick={finalSearch}>
+            <img src="https://img.icons8.com/?size=96&id=20947&format=png" alt="icon" className='icon' />
+          </button>
+
         </form>
       </div>
 
-      <div className='container'>
-        <button onClick={finalSearch}>
-          <img src="https://img.icons8.com/?size=96&id=20947&format=png" alt="icon" className='icon'/>
-        </button>
-      </div>
+      {myRecipe.map((element, index) => (
+        <MyRecipeComponents
+          key={index}
+          label={element.recipe.label}
+          image={element.recipe.image}
+          ingredients={element.recipe.ingredientLines}
+          url={element.recipe.url}
+          calories={element.recipe.calories}
+          cuisineType={element.recipe.cuisineType}
+        />
+      ))}
 
-     {myRecipe.map((element, index) => (
-      <MyRecipeComponents
-        key={index} 
-        label={element.recipe.label}
-        image={element.recipe.image}
-        ingredients={element.recipe.ingredientLines}
-        url={element.recipe.url}
-        calories={element.recipe.calories}
-        cuisineType={element.recipe.cuisineType}
-      />
-     ))}
-     
     </div>
   )
 }

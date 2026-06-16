@@ -29,6 +29,12 @@ video {
   justify-content: center;
 }
 
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .search {
   padding: 10px;
   margin: 10px;
